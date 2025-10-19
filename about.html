@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Raflia Ulia Pranoto</title>
+    <meta name="description" content="Kenali lebih dalam tentang Raflia Ulia Pranoto - latar belakang, pendidikan, dan nilai-nilai kerja">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    
+    <!-- Splitting CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#A1B9FF',
+                        'secondary': '#E2E8F0',
+                        'accent': '#C9C1FF',
+                        'text-dark': '#1E1E1E'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(161, 185, 255, 0.2);
+        }
+        
+        .hover-card {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .hover-button {
+            background: linear-gradient(135deg, #A1B9FF 0%, #C9C1FF 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .hover-button:hover {
+            background: linear-gradient(135deg, #C9C1FF 0%, #A1B9FF 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(161, 185, 255, 0.3);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .nav-link.active {
+            color: #A1B9FF;
+            position: relative;
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #A1B9FF;
+            border-radius: 1px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #A1B9FF;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #A1B9FF;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, #A1B9FF, transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .value-card {
+            background: linear-gradient(135deg, rgba(161, 185, 255, 0.1) 0%, rgba(201, 193, 255, 0.1) 100%);
+            border: 1px solid rgba(161, 185, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="font-inter text-text-dark">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="font-poppins font-semibold text-xl text-text-dark">
+                Raflia Ulia Pranoto
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link font-medium hover:text-primary transition-colors">Home</a>
+                <a href="about.html" class="nav-link font-medium hover:text-primary transition-colors">About</a>
+                <a href="experience.html" class="nav-link font-medium hover:text-primary transition-colors">Experience</a>
+                <a href="skills.html" class="nav-link font-medium hover:text-primary transition-colors">Skills</a>
+            </div>
+            <button class="md:hidden p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="font-poppins font-semibold text-5xl md:text-6xl mb-6 animate-on-scroll">
+                Tentang Saya
+            </h1>
+            <p class="text-xl text-gray-600 leading-relaxed animate-on-scroll">
+                Perjalanan pendidikan dan pengalaman yang membentuk siapa saya hari ini
+            </p>
+        </div>
+    </section>
+
+    <!-- Personal Story -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Story Content -->
+                <div class="animate-on-scroll">
+                    <h2 class="font-poppins font-semibold text-4xl mb-8">Cerita Saya</h2>
+                    <div class="space-y-6 text-lg leading-relaxed">
+                        <p>
+                            Saya Raflia Ulia Pranoto, lulusan SMK As-Syafi'iyah jurusan Rekayasa Perangkat Lunak (RPL) tahun 2024. 
+                            Perjalanan saya tidak hanya seputar pemrograman dan pengembangan software, tetapi juga pengalaman 
+                            kerja nyata di berbagai bidang yang membuat saya memiliki perspektif luas.
+                        </p>
+                        <p>
+                            Selama masa pendidikan, saya bekerja paruh waktu di FamilyMart selama 3 tahun (2021-2024). 
+                            Pengalaman ini mengajarkan saya tentang pentingnya adaptasi, kerja tim, dan pelayanan prima. 
+                            Saya belajar bahwa setiap pekerjaan, apapun posisinya, memiliki nilai dan tantangan tersendiri.
+                        </p>
+                        <p>
+                            Latar belakang RPL memberi saya kemampuan berpikir logis, teliti, dan terstruktur. 
+                            Kombinasi ini memungkinkan saya untuk mendekati setiap tantangan dengan cara yang sistematis 
+                            namun tetap fleksibel dan adaptif terhadap kebutuhan yang berubah.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Image -->
+                <div class="animate-on-scroll">
+                    <div class="relative">
+                        <img src="resources/coding-laptop.jpg" alt="Working on laptop" 
+                             class="w-full h-auto rounded-3xl shadow-2xl hover-card">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-3xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Timeline -->
+    <section class="py-20 px-6 bg-white/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-poppins font-semibold text-4xl mb-4">Pendidikan</h2>
+                <p class="text-xl text-gray-600">Perjalanan akademik yang membentuk fondasi karir</p>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Main Education -->
+                <div class="timeline-item animate-on-scroll">
+                    <div class="hover-card rounded-2xl p-8">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <div>
+                                <h3 class="font-poppins font-semibold text-2xl mb-2">SMK As-Syafi'iyah</h3>
+                                <p class="text-primary font-medium text-lg">Rekayasa Perangkat Lunak (RPL)</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-gray-600 font-medium">2021 - 2024</p>
+                                <p class="text-sm text-gray-500">Lulusan Tahun 2024</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Program keahlian yang fokus pada pengembangan perangkat lunak, pemrograman, 
+                            dan konsep-konsep teknologi informasi. Memperoleh pengetahuan mendalam tentang 
+                            problem solving, berpikir kritis, dan manajemen proyek.
+                        </p>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-poppins font-semibold text-lg mb-3">Kompetensi Utama</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-center">
+                                        <span class="w-2 h-2 bg-primary rounded-full mr-3"></span>
+                                        Problem Solving & Berpikir Kritis
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-2 h-2 bg-primary rounded-full mr-3"></span>
+                                        Manajemen Proyek dan Kerja Tim
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-2 h-2 bg-primary rounded-full mr-3"></span>
+                                        Komunikasi Efektif
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-2 h-2 bg-primary rounded-full mr-3"></span>
+                                        Disiplin dan Pengelolaan Waktu
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-poppins font-semibold text-lg mb-3">Proyek Unggulan</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-center">
+                                        <span class="w-2 h-2 bg-accent rounded-full mr-3"></span>
+                                        Sistem Manajemen Inventory
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-2 h-2 bg-accent rounded-full mr-3"></span>
+                                        Aplikasi Pemesanan Online
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-2 h-2 bg-accent rounded-full mr-3"></span>
+                                        Website Portfolio Pribadi
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-2 h-2 bg-accent rounded-full mr-3"></span>
+                                        Aplikasi Monitoring Keuangan
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Training -->
+                <div class="timeline-item animate-on-scroll">
+                    <div class="hover-card rounded-2xl p-8">
+                        <h3 class="font-poppins font-semibold text-xl mb-4">Pelatihan & Sertifikasi</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-medium text-lg mb-2">Microsoft Office Specialist</h4>
+                                <p class="text-gray-600 text-sm">Sertifikasi dalam penggunaan aplikasi perkantoran</p>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-lg mb-2">Customer Service Excellence</h4>
+                                <p class="text-gray-600 text-sm">Pelatihan pelayanan prima untuk industri retail</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-poppins font-semibold text-4xl mb-4">Nilai-Nilai Utama</h2>
+                <p class="text-xl text-gray-600">Prinsip yang membimbing setiap langkah dalam karir saya</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Adaptability -->
+                <div class="value-card hover-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl text-white">🌊</span>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-xl mb-4">Adaptabilitas</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Mampu beradaptasi dengan cepat terhadap perubahan lingkungan kerja, 
+                        teknologi baru, dan tantangan yang muncul.
+                    </p>
+                </div>
+
+                <!-- Continuous Learning -->
+                <div class="value-card hover-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl text-white">📚</span>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-xl mb-4">Pembelajaran Berkelanjutan</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Selalu bersemangat untuk belajar hal baru, mengembangkan keterampilan, 
+                        dan meningkatkan kompetensi secara terus-menerus.
+                    </p>
+                </div>
+
+                <!-- Team Collaboration -->
+                <div class="value-card hover-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl text-white">🤝</span>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-xl mb-4">Kolaborasi Tim</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Percaya pada kekuatan kerja sama tim, komunikasi terbuka, 
+                        dan saling mendukung untuk mencapai tujuan bersama.
+                    </p>
+                </div>
+
+                <!-- Quality Focus -->
+                <div class="value-card hover-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-purple-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl text-white">⭐</span>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-xl mb-4">Fokus pada Kualitas</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Menyajikan hasil terbaik dalam setiap pekerjaan, 
+                        dengan perhatian pada detail dan standar kualitas tinggi.
+                    </p>
+                </div>
+
+                <!-- Integrity -->
+                <div class="value-card hover-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl text-white">🛡️</span>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-xl mb-4">Integritas</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Bertindak dengan jujur, transparan, dan bertanggung jawab 
+                        dalam setiap situasi dan keputusan.
+                    </p>
+                </div>
+
+                <!-- Customer Focus -->
+                <div class="value-card hover-card rounded-2xl p-8 text-center animate-on-scroll">
+                    <div class="w-16 h-16 bg-orange-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl text-white">❤️</span>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-xl mb-4">Orientasi Pelanggan</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Mengutamakan kebutuhan dan kepuasan pelanggan, 
+                        memberikan pelayanan yang melebihi harapan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Interests -->
+    <section class="py-20 px-6 bg-white/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-poppins font-semibold text-4xl mb-4">Minat & Hobi</h2>
+                <p class="text-xl text-gray-600">Aktivitas yang memotivasi dan menginspirasi saya</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Technology -->
+                <div class="animate-on-scroll">
+                    <div class="hover-card rounded-2xl p-8">
+                        <h3 class="font-poppins font-semibold text-2xl mb-6 flex items-center">
+                            <span class="text-3xl mr-4">💻</span>
+                            Teknologi & Coding
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Menyukai eksplorasi teknologi baru, belajar bahasa pemrograman, 
+                            dan mengembangkan aplikasi yang bermanfaat. Saya percaya teknologi 
+                            dapat menjadi solusi untuk banyak masalah sehari-hari.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <span class="w-2 h-2 bg-primary rounded-full mr-3"></span>
+                                <span class="text-gray-600">Web Development</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-2 h-2 bg-primary rounded-full mr-3"></span>
+                                <span class="text-gray-600">Mobile Apps</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-2 h-2 bg-primary rounded-full mr-3"></span>
+                                <span class="text-gray-600">UI/UX Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coffee Culture -->
+                <div class="animate-on-scroll">
+                    <div class="hover-card rounded-2xl p-8">
+                        <h3 class="font-poppins font-semibold text-2xl mb-6 flex items-center">
+                            <span class="text-3xl mr-4">☕</span>
+                            Kopi & Seni
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Sebagai barista berpengalaman, saya menghargai seni dalam menyajikan kopi. 
+                            Setiap cangkir kopi adalah kesempatan untuk menciptakan pengalaman 
+                            yang menyenangkan bagi pelanggan.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <span class="w-2 h-2 bg-accent rounded-full mr-3"></span>
+                                <span class="text-gray-600">Latte Art</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-2 h-2 bg-accent rounded-full mr-3"></span>
+                                <span class="text-gray-600">Coffee Brewing</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-2 h-2 bg-accent rounded-full mr-3"></span>
+                                <span class="text-gray-600">Customer Interaction</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center animate-on-scroll">
+            <h2 class="font-poppins font-semibold text-4xl mb-8">Siap untuk Kolaborasi?</h2>
+            <p class="text-xl text-gray-600 mb-12">
+                Saya selalu terbuka untuk diskusi, peluang kerja, dan proyek menarik.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="experience.html" class="hover-button text-white px-8 py-4 rounded-xl font-semibold">
+                    Lihat Pengalaman Saya
+                </a>
+                <a href="skills.html" class="border-2 border-primary text-primary px-8 py-4 rounded-xl font-semibold hover:bg-primary hover:text-white transition-all duration-300">
+                    Lihat Keahlian Saya
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-dark text-white py-8 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="font-poppins font-semibold text-lg mb-2">Raflia Ulia Pranoto</p>
+            <p class="text-gray-400">© 2025 Raflia Ulia Pranoto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
